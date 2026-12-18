@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Padam — "The Art of Becoming"
 
-## Getting Started
+Immersive, scroll-driven homepage for **PADAMONLINE UM PRIVATE LIMITED** (Padam Online), Kerala, India.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · GSAP 3 + ScrollTrigger + @gsap/react · Lenis · Lucide · pnpm.
+**Fonts:** Italiana (display), Manrope (supporting), both self-hosted via `next/font/google`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build && pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | Official domain. Enables the canonical URL and absolute URLs in metadata, sitemap and robots. |
+| `ENQUIRY_WEBHOOK_URL` | HTTPS endpoint that receives contact-form JSON. **If it isn't set, the form honestly reports that it couldn't send.** It never fakes success. |
+| `NEXT_PUBLIC_DOMAIN_DUDE_URL`, `NEXT_PUBLIC_TIMBER_CRAFTS_URL` | Verified venture websites. Until they're set, the CTAs say "website link coming soon". |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before launch: replace the placeholders
+- `src/content/site.ts` → `CONTACT` (dummy email, phone and socials, `placeholder: true`), `PROJECTS`, `COMMUNITY_IMAGES`.
+- Real photography: see `docs/ASSETS.md`.
+- Privacy Policy and Terms links point to `#contact` until those pages exist.
+- When the contact details are verified, set `CONTACT.placeholder = false`. Organisation JSON-LD then includes them automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
+```
+src/app/            layout (fonts, metadata, boot script), page, sitemap, robots, actions/enquiry (server action)
+src/content/        site.ts (all copy & data), routes.ts (CTA destinations, ready for future pages)
+src/lib/            gsap.ts (plugin registration, motion tokens, media queries), enquiry-schema.ts
+src/components/
+  providers/        ReducedMotionProvider, SmoothScrollProvider (single Lenis instance on GSAP's ticker)
+  layout/           Header, FullscreenMenu, ArtisticPreloader, ScrollProgress, CustomCursor, Footer, …
+  ui/               PadamLogo, AnimatedHeading, MaskedImage, ArtisticStroke, SectionLabel, MagneticButton, FadeIn
+  sections/         CinematicHero, RootsOfArt, BrandIntroduction (+CanvasToSpace), SelectedProjects (+ProjectGallery),
+                    CreativePractices (+PracticeIndex), CreativePhilosophy (+PhilosophyStage), CreativeCommunity,
+                    CreativeVentures, BeyondBorders, ContactSection (+ContactForm)
+docs/               REFERENCE-ANALYSIS.md, ASSETS.md
+tools/artgen/       procedural generator for the conceptual artwork
+```
+Static sections are Server Components. Motion lives in small client islands. Every GSAP setup uses
+`useGSAP` / `gsap.matchMedia()`, so timelines and ScrollTriggers are reverted on unmount and on breakpoint change.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Motion system
+- Desktop (≥1024px, motion allowed): pinned Roots layers, Canvas → Space camera pull-back, horizontal Works gallery, pinned Values.
+- Mobile and tablet below 1024px: no pins, natural scrolling, lighter parallax, and tap-to-expand practices.
+- `prefers-reduced-motion`: no Lenis, no preloader, no pins or scrubbing; all content is visible.
+- No JS: all content is visible (reveal start states only apply under `html.js`).

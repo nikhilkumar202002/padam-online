@@ -1,26 +1,251 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Padam creative system
+   Palette: the logo is a monochrome thin-line wordmark, so the logo
+   gives us charcoal + warm white; the pigment accents are drawn from
+   natural earth colours (brief palette, confirmed against the logo).
+------------------------------------------------------------------- */
+@theme {
+  --color-canvas: #f3efe6;
+  --color-ivory: #faf8f3;
+  --color-charcoal: #171713;
+  --color-ink: #23221d;
+  --color-terracotta: #a34f35;
+  --color-ochre: #c4a064;
+  --color-olive: #62634b;
+  --color-stone: #8b867a;
+  --color-line: rgb(23 23 19 / 0.16);
+
+  --font-display: var(--font-italiana), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-art: cubic-bezier(0.65, 0.05, 0.36, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-3xl: 1800px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --header-h: 5rem;
+  --fs-hero: clamp(3.6rem, 11.2vw, 11.25rem);
+  --fs-major: clamp(3rem, 7.4vw, 7.5rem);
+  --fs-section: clamp(2.5rem, 5.4vw, 5.5rem);
+  --fs-lead: clamp(1.05rem, 1.25vw, 1.25rem);
+  --fs-body: clamp(1rem, 1.05vw, 1.125rem);
+  --fs-label: clamp(0.6875rem, 0.75vw, 0.8125rem);
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-canvas);
+  color: var(--color-charcoal);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-ivory);
+}
+
+:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+@layer components {
+/* ------------------------------------------------------------------ type */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.lead {
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+}
+
+/* Line masks for typographic reveals. Content is visible without JS. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
+
+/* JS-on states: elements hidden only once JS has confirmed it will animate. */
+.js [data-reveal="lines"] .line-mask > span {
+  transform: translate3d(0, 105%, 0);
+}
+.js [data-reveal="fade"] {
+  opacity: 0;
+}
+.reduced-motion [data-reveal="lines"] .line-mask > span,
+.reduced-motion [data-reveal="fade"] {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* ------------------------------------------------------------------ texture */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("/art/textures/canvas.webp");
+  background-size: 400px;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------------------------ links */
+.link-stroke {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.link-stroke::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.35em;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+  transform: scaleX(0.35);
+  transition: transform 0.7s var(--ease-art);
+}
+.link-stroke:hover::after,
+.link-stroke:focus-visible::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+/* ------------------------------------------------------------------ forms */
+.field {
+  position: relative;
+  display: block;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgb(250 248 243 / 0.28);
+  padding: 1.6rem 0 0.7rem;
+  color: inherit;
+  font: inherit;
+  border-radius: 0;
+  transition: border-color 0.4s var(--ease-out-soft);
+}
+.field select {
+  appearance: none;
+  cursor: pointer;
+}
+.field select option {
+  color: var(--color-charcoal);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 7.5rem;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--color-ochre);
+}
+.field [aria-invalid="true"] {
+  border-bottom-color: #e08a6c;
+}
+.field-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+}
+
+/* ------------------------------------------------------------------ misc */
+.cursor-none-fine {
+  cursor: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Preloader only exists when JS runs and it hasn't played this session */
+.js:not(.intro-seen):not(.reduced-motion) .preloader {
+  display: flex;
+}
+
+/* Hero intro start-states (JS only) */
+.js:not(.reduced-motion) [data-hero-art] {
+  clip-path: inset(49.5% 0% 49.5% 0%);
+}
+.js:not(.reduced-motion) [data-hero-fade] {
+  opacity: 0;
 }
