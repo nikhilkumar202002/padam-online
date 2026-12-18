@@ -42,7 +42,7 @@ export function BeyondPanorama() {
       <div data-pano className="absolute inset-y-0 left-0 w-[260%] will-change-transform sm:w-[200%] lg:w-[140%]">
         <Image
           src="/art/beyond/panorama.webp"
-          alt="Panoramic artwork moving from outlined mural-style leaf forms in earth pigments into loose contemporary brushwork, crossed by one dark line"
+          alt="Painted wall mural of a rising sun over mountains and rolling fields"
           fill
           sizes="(min-width:1024px) 140vw, 260vw"
           className="object-cover"

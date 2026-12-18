@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     title: "A Wall That Speaks",
     category: "Public Art Projects",
     image: "/art/portfolio/public-art.webp",
-    alt: "Conceptual rendering of a large mural spanning an exterior wall, with a figure for scale",
+    alt: "Stock photo: a large painted mural of a woman's face across a building wall",
     placeholder: true,
   },
   {
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     title: "Corridors of Imagination",
     category: "Institutional Projects",
     image: "/art/portfolio/institutional.webp",
-    alt: "Conceptual rendering of a long painted band running the length of a campus hall",
+    alt: "Stock photo: a modern lobby with artwork beside the elevators",
     placeholder: true,
   },
   {
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     title: "Rooms That Hold a Story",
     category: "Artistic Interiors & Exteriors",
     image: "/art/portfolio/interiors.webp",
-    alt: "Conceptual rendering of a warm interior with a gestural painting as its focal wall",
+    alt: "Stock photo: an interior wall with a lamp and framed pictures",
     placeholder: true,
   },
   {
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     title: "Balance, in Earth Tones",
     category: "Sculptures & Installations",
     image: "/art/portfolio/sculpture.webp",
-    alt: "Conceptual rendering of stacked organic forms in terracotta, ochre and olive on a white plinth",
+    alt: "Stock photo: visitors among sculptures in a museum gallery",
     placeholder: true,
   },
   {
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
     title: "A Salon of Gestures",
     category: "Exhibitions & Publications",
     image: "/art/portfolio/exhibitions.webp",
-    alt: "Conceptual rendering of a gallery wall hung with framed works and a publication on a plinth",
+    alt: "Stock photo: a visitor looking at framed paintings in a gallery",
     placeholder: true,
   },
 ];
@@ -125,49 +125,49 @@ export const PRACTICES: Practice[] = [
     title: "Artistic Interior & Exterior Projects",
     text: "Art-led transformations that bring identity, character and creative expression into architectural spaces.",
     image: "/art/portfolio/interiors.webp",
-    alt: "Interior space with a painted focal wall",
+    alt: "An interior wall with framed pictures",
   },
   {
     n: "02",
     title: "Murals & Wall Art",
     text: "Large-scale murals and hand-crafted wall artworks that transform surfaces into meaningful visual narratives.",
     image: "/art/services/murals.webp",
-    alt: "Broad bands of hand-painted pigment on a lime-washed wall",
+    alt: "An artist painting a large beach mural on an outdoor wall",
   },
   {
     n: "03",
     title: "Institutional & Campus Art Projects",
     text: "Creative interventions for educational institutions, campuses and public environments that encourage engagement and inspiration.",
     image: "/art/portfolio/institutional.webp",
-    alt: "A long painted band along a hall",
+    alt: "A modern lobby with artwork",
   },
   {
     n: "04",
     title: "Sculptures & Art Installations",
     text: "Three-dimensional artistic expressions that bring imagination into physical form.",
     image: "/art/portfolio/sculpture.webp",
-    alt: "Stacked sculptural forms on a plinth",
+    alt: "Sculptures in a museum gallery",
   },
   {
     n: "05",
     title: "Customized Artworks",
     text: "Commissioned artworks developed around individual ideas, spaces and creative requirements.",
     image: "/art/services/custom.webp",
-    alt: "Overlapping colour fields crossed by a single dark brushstroke",
+    alt: "An artist's studio filled with colourful painted walls and materials",
   },
   {
     n: "06",
     title: "Artist Collaborations & Curation",
     text: "Collaborative creative projects that connect artistic perspectives, talent and meaningful opportunities.",
     image: "/art/community/palette.webp",
-    alt: "Pigment daubs mixed on a wooden palette",
+    alt: "Paintbrushes on a wooden palette covered in colourful paint",
   },
   {
     n: "07",
     title: "Art Exhibitions & Publications",
     text: "Platforms for artistic expression through curated exhibitions, creative publications and shared cultural experiences.",
     image: "/art/portfolio/exhibitions.webp",
-    alt: "A gallery wall of framed works",
+    alt: "A visitor looking at framed paintings",
   },
 ];
 
@@ -178,11 +178,11 @@ export const VALUES = [
 ] as const;
 
 export const COMMUNITY_IMAGES = [
-  { src: "/art/community/mural-execution.webp", alt: "Placeholder: mural execution on scaffolding", caption: "Mural execution", w: 1600, h: 1100 },
-  { src: "/art/community/palette.webp", alt: "Placeholder: pigments mixed on a palette", caption: "Material preparation", w: 1200, h: 1500 },
-  { src: "/art/community/materials.webp", alt: "Placeholder: bowls of natural pigment", caption: "Natural pigments", w: 1200, h: 1200 },
-  { src: "/art/community/studio.webp", alt: "Placeholder: brushes gathered in a jar", caption: "In the studio", w: 1100, h: 1400 },
-  { src: "/art/community/process.webp", alt: "Placeholder: wet brushwork in progress", caption: "Collaborative process", w: 1400, h: 1000 },
+  { src: "/art/community/mural-execution.webp", alt: "Stock photo: an artist on a ladder painting a large mural", caption: "Mural execution", w: 1600, h: 1100 },
+  { src: "/art/community/palette.webp", alt: "Stock photo: paintbrushes on a palette of mixed colours", caption: "Material preparation", w: 1200, h: 1500 },
+  { src: "/art/community/materials.webp", alt: "Stock photo: jars of natural dyes and pigments on a windowsill", caption: "Natural pigments", w: 1200, h: 1200 },
+  { src: "/art/community/studio.webp", alt: "Stock photo: paintbrushes gathered in a glass jar", caption: "In the studio", w: 1100, h: 1400 },
+  { src: "/art/community/process.webp", alt: "Stock photo: paintbrushes with wet paint across a canvas", caption: "Collaborative process", w: 1400, h: 1000 },
 ] as const;
 
 /**
@@ -198,7 +198,7 @@ export const VENTURES = [
     cta: "Explore Domain Dude",
     href: process.env.NEXT_PUBLIC_DOMAIN_DUDE_URL || null,
     image: "/art/ventures/domain-dude.webp",
-    alt: "Dark interface grid crossed by a single luminous ochre line",
+    alt: "Abstract grid of iridescent blue and purple prisms",
   },
   {
     key: "timber-crafts",
@@ -208,7 +208,7 @@ export const VENTURES = [
     cta: "Explore Timber Crafts",
     href: process.env.NEXT_PUBLIC_TIMBER_CRAFTS_URL || null,
     image: "/art/ventures/timber-crafts.webp",
-    alt: "Close view of warm wood grain with a single carved channel",
+    alt: "Close view of the growth rings in a cross-section of timber",
   },
 ] as const;
 

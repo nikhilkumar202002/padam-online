@@ -8,25 +8,25 @@ import Image from "next/image";
 const LAYERS = [
   {
     src: "/art/roots/mural-study.webp",
-    alt: "Study in a mural palette: outlined leaf forms in red, ochre and green on lime-washed ground",
+    alt: "Traditional Indian painting of a blue deity playing a flute among women, in green, ochre and red",
     caption: "Traditional pigments · mural study",
     cls: "left-[4%] top-[4%] w-[46%] aspect-[4/5]",
   },
   {
     src: "/art/roots/pigments.webp",
-    alt: "Mounds of natural powder pigment — terracotta, ochre, green, black and red — on stone",
+    alt: "Daubs of terracotta-red powder pigment scattered on a pale surface",
     caption: "Natural earth pigments",
     cls: "right-[2%] top-[12%] w-[44%] aspect-[4/3]",
   },
   {
     src: "/art/roots/brushwork.webp",
-    alt: "Close view of layered hand-painted brushstrokes on canvas",
+    alt: "Close view of thick, layered brushstrokes in red, orange, teal and yellow",
     caption: "Brushwork, macro",
     cls: "left-[26%] bottom-[2%] w-[34%] aspect-[7/9]",
   },
   {
     src: "/art/roots/contemporary.webp",
-    alt: "Contemporary colour-field painting crossed by one dark brushstroke",
+    alt: "Contemporary abstract painting in blue, orange and white",
     caption: "Contemporary expression",
     cls: "right-[6%] bottom-[6%] w-[36%] aspect-[4/3]",
   },

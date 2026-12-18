@@ -89,7 +89,7 @@ export function CinematicHero() {
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image
             src="/art/hero/hero-artwork.webp"
-            alt="Gestural brushstrokes of terracotta, ochre, olive and lime white sweeping across a dark canvas"
+            alt="Dark abstract painting with swirls of violet, blue and pink pigment"
             fill
             priority
             sizes="100vw"

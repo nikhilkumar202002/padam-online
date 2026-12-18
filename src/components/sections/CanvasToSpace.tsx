@@ -68,7 +68,7 @@ export function CanvasToSpace({ children }: { children: ReactNode }) {
         <div data-c2s-img className="absolute inset-0 will-change-transform">
           <Image
             src="/art/intro/space.webp"
-            alt="Conceptual space: a gestural painting fills the back wall of a gallery-like room with a single bench"
+            alt="A long, sunlit gallery hall hung with paintings, with a round bench at its centre"
             fill
             sizes="100vw"
             className="object-cover"

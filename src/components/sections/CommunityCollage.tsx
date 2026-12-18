@@ -80,7 +80,7 @@ export function CommunityCollage({ images }: { images: readonly Img[] }) {
               <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 40vw, 50vw" className="object-cover" />
             </div>
             <figcaption className="label mt-2 text-[0.625rem] text-charcoal/70">
-              {img.caption} · <span className="text-terracotta">photo to come</span>
+              {img.caption} · <span className="text-terracotta">stock photo</span>
             </figcaption>
           </figure>
         ))}

@@ -118,7 +118,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
             A selection of artistic explorations across spaces, institutions, materials and creative disciplines.
           </p>
           <p className="label mt-6 max-w-sm text-[0.625rem] leading-relaxed text-ochre/90">
-            Placeholder showcase · conceptual visuals stand in until project photography is supplied
+            Placeholder showcase · stock photography (Unsplash) stands in until project photography is supplied
           </p>
           <div className="mt-10">
             <MagneticButton onClick={toFirstWork} variant="outline" tone="light" cursor="Drag">
