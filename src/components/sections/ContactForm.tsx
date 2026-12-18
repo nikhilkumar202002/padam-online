@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useRef, useState } from "react";
 import { ArrowRight, Loader2 } from "lucide-react";
-import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
+import { submitEnquiry, type EnquiryState } from "@/lib/submit-enquiry";
 import { validateEnquiry, type EnquiryFields, type FieldErrors } from "@/lib/enquiry-schema";
 import { ENQUIRY_TYPES } from "@/content/site";
 import { ENQUIRY_EVENT } from "@/content/routes";

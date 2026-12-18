@@ -15,7 +15,7 @@ pnpm build && pnpm start
 | Variable | Purpose |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Official domain. Enables the canonical URL and absolute URLs in metadata, sitemap and robots. |
-| `ENQUIRY_WEBHOOK_URL` | HTTPS endpoint that receives contact-form JSON. **If it isn't set, the form honestly reports that it couldn't send.** It never fakes success. |
+| `NEXT_PUBLIC_ENQUIRY_WEBHOOK_URL` | HTTPS endpoint that receives contact-form JSON, sent from the browser (set it before `pnpm build`; the endpoint must allow CORS from your domain). **If it isn't set, the form honestly reports that it couldn't send.** It never fakes success. |
 | `NEXT_PUBLIC_DOMAIN_DUDE_URL`, `NEXT_PUBLIC_TIMBER_CRAFTS_URL` | Verified venture websites. Until they're set, the CTAs say "website link coming soon". |
 
 ## Before launch: replace the placeholders

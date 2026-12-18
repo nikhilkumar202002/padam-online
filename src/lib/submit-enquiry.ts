@@ -1,5 +1,3 @@
-"use server";
-
 import { validateEnquiry, type EnquiryFields, type FieldErrors } from "@/lib/enquiry-schema";
 
 export type EnquiryState =
@@ -34,7 +32,7 @@ export async function submitEnquiry(_prev: EnquiryState, data: FormData): Promis
     return { status: "invalid", errors, message: "A few details need your attention." };
   }
 
-  const endpoint = process.env.ENQUIRY_WEBHOOK_URL;
+  const endpoint = process.env.NEXT_PUBLIC_ENQUIRY_WEBHOOK_URL;
   if (!endpoint) {
     return {
       status: "unavailable",

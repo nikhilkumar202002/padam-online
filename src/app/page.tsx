@@ -25,13 +25,28 @@ export default function Home() {
     description: BRAND.positioning,
     url: BRAND.siteUrl,
     logo: `${BRAND.siteUrl}/brand/padam-logo.svg`,
-    address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
-    ...(CONTACT.placeholder ? {} : { email: CONTACT.email, telephone: CONTACT.phone, sameAs: CONTACT.socials.map((s) => s.href) }),
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Kerala",
+      addressCountry: "IN",
+    },
+    ...(CONTACT.placeholder
+      ? {}
+      : {
+          email: CONTACT.email,
+          telephone: CONTACT.phone,
+          sameAs: CONTACT.socials.map((s) => s.href),
+        }),
   };
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c") }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <ArtisticPreloader />
       <Header />
       <ScrollProgress />
