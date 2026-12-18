@@ -17,10 +17,6 @@ type Props = {
   external?: boolean;
 };
 
-/**
- * CTA with a restrained magnetic pull on fine pointers. In-page anchors are
- * routed through Lenis so they glide with the rest of the experience.
- */
 export function MagneticButton({
   children,
   href,

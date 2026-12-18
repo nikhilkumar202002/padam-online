@@ -9,11 +9,6 @@ const announce = () => {
   window.dispatchEvent(new Event("padam:intro"));
 };
 
-/**
- * ~1.3s opening: a stroke appears on charcoal, swells, the wordmark is unmasked,
- * then the canvas opens into the hero. Shown once per tab session; skipped
- * for reduced motion. Hidden entirely when JS is unavailable (see CSS).
- */
 export function ArtisticPreloader() {
   const ref = useRef<HTMLDivElement>(null);
 

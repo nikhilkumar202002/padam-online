@@ -3,7 +3,6 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { RootsComposition } from "./RootsComposition";
 
-/** Section 02 — Roots of Art. Text is server-rendered; the layered visual is a client island. */
 export function RootsOfArt() {
   return (
     <section id="origins" data-theme="light" aria-labelledby="origins-title" className="relative bg-canvas">

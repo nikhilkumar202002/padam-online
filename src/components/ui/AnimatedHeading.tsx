@@ -7,19 +7,13 @@ type Props = {
   as?: ElementType;
   lines: readonly string[];
   className?: string;
-  /** Plays on the custom "padam:intro" event instead of on scroll. */
   playOnIntro?: boolean;
   delay?: number;
   start?: string;
-  /** Per-line extra classes (e.g. indents). Serializable for Server Components. */
   lineClasses?: readonly string[];
   id?: string;
 };
 
-/**
- * Display heading revealed line by line through overflow masks.
- * The text is real, selectable, crawlable DOM; without JS it simply shows.
- */
 export function AnimatedHeading({
   as: Tag = "h2",
   lines,

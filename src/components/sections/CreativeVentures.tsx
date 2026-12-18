@@ -4,10 +4,6 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { MaskedImage } from "@/components/ui/MaskedImage";
 
-/**
- * Section 08 — Our Creative Ecosystem. Two independent personalities,
- * deliberately kept smaller than Padam's own story.
- */
 export function CreativeVentures() {
   return (
     <section id="ventures" data-theme="light" aria-labelledby="ventures-title" className="relative bg-ivory px-[var(--gutter)] py-[clamp(6rem,14vh,11rem)]">

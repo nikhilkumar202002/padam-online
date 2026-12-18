@@ -4,7 +4,6 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { ArtisticStroke } from "@/components/ui/ArtisticStroke";
 import { ContactForm } from "./ContactForm";
 
-/** Section 10 — Let's Create. */
 export function ContactSection() {
   return (
     <section id="contact" data-theme="dark" aria-labelledby="contact-title" className="relative overflow-hidden bg-charcoal px-[var(--gutter)] py-[clamp(6rem,14vh,11rem)] text-ivory">

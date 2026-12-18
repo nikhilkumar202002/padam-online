@@ -28,11 +28,6 @@ const LAYERS = [
   },
 ];
 
-/**
- * Desktop: the composition pins briefly while its layers are painted in, a
- * thread is drawn across, and the traditional study gives way to the
- * contemporary piece. Mobile: a natural, unpinned vertical sequence.
- */
 export function RootsComposition({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -66,9 +61,7 @@ export function RootsComposition({ children }: { children: ReactNode }) {
           );
         });
         tl.to(thread, { strokeDashoffset: 0, duration: 2.4 }, 0.2)
-          // traditional → contemporary: the mural study recedes as the contemporary piece arrives
           .to(layers[0], { yPercent: -6, opacity: 0.55, duration: 1 }, 1.8);
-        // subtle depth
         layers.forEach((layer, i) => tl.to(layer, { y: -40 * (i % 2 ? 1 : 0.5), duration: 2.6 }, 0));
       });
       return () => mm.revert();
@@ -81,7 +74,6 @@ export function RootsComposition({ children }: { children: ReactNode }) {
       <div className="grid gap-14 lg:h-[100svh] lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-5 lg:pt-[var(--header-h)]">{children}</div>
 
-        {/* desktop layered composition */}
         <div className="relative hidden h-[78vh] lg:col-span-7 lg:block" aria-label="Layers of artistic heritage">
           <svg aria-hidden="true" viewBox="0 0 1000 800" preserveAspectRatio="none" className="absolute inset-0 z-20 h-full w-full text-terracotta" fill="none">
             <path
@@ -102,7 +94,6 @@ export function RootsComposition({ children }: { children: ReactNode }) {
           ))}
         </div>
 
-        {/* mobile / tablet sequence */}
         <div className="grid grid-cols-6 gap-4 lg:hidden">
           {LAYERS.map((l, i) => (
             <figure key={l.src} className={i % 3 === 0 ? "col-span-6" : "col-span-3"}>

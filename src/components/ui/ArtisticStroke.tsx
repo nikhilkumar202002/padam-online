@@ -3,11 +3,6 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/**
- * The recurring brand stroke. One hand-drawn path family, drawn with scroll.
- * Variants re-shape it as an underline, a divider, an architectural outline
- * or a long thread crossing a composition.
- */
 export const STROKES = {
   thread:
     "M-20 120 C 180 40, 320 210, 520 130 S 860 20, 1060 120 S 1380 230, 1620 90",
@@ -23,7 +18,6 @@ type Props = {
   className?: string;
   strokeWidth?: number;
   color?: string;
-  /** "scrub" ties drawing to scroll, "enter" draws once when visible. */
   mode?: "scrub" | "enter";
   start?: string;
   end?: string;

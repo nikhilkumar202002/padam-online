@@ -35,7 +35,6 @@ def solid_ground(w, h, color, seed=1, strength=0.6):
     return canvas_texture(w, h, color, seed=seed, strength=strength)
 
 
-# ---------------------------------------------------------------- artworks
 def gestural_painting(w, h, ground, seed, palette_keys, n=7, dark=False):
     img = solid_ground(w, h, ground, seed, 0.7 if not dark else 0.5)
     random.seed(seed)
@@ -74,12 +73,10 @@ def mural_panel(w, h, seed=11, ground=P["lime_white"]):
     img = pigment_wash(img, (w * 0.8, h * 0.7), w * 0.4, P["mural_green"], seed + 1, 0.35)
     d = ImageDraw.Draw(img, "RGBA")
     random.seed(seed)
-    # ornamental bands top and bottom
     for yb in (int(h * 0.06), int(h * 0.94)):
         d.rectangle([0, yb - h * 0.025, w, yb + h * 0.025], fill=P["deep_red"] + (230,))
         for x in range(0, w, int(h * 0.05)):
             d.ellipse([x, yb - h * 0.012, x + h * 0.024, yb + h * 0.012], outline=P["lime_white"] + (220,), width=max(2, w // 900))
-    # leaf / petal field
     for i in range(70):
         cx, cy = random.uniform(0, w), random.uniform(h * 0.12, h * 0.88)
         L = random.uniform(0.05, 0.16) * h
@@ -93,14 +90,12 @@ def mural_panel(w, h, seed=11, ground=P["lime_white"]):
             pts.append((x, y))
         d.polygon(pts, fill=col + (205,), outline=P["lamp_black"] + (235,))
         d.line([pts[0], pts[20]], fill=P["lamp_black"] + (160,), width=max(1, w // 1400))
-    # concentric arcs (aureoles)
     for i in range(5):
         cx, cy = random.uniform(0.1, 0.9) * w, random.uniform(0.3, 0.7) * h
         for k in range(5):
             r = h * (0.08 + k * 0.03)
             d.arc([cx - r, cy - r, cx + r, cy + r], 180, 360, fill=random.choice([P["lamp_black"], P["deep_red"], P["gold"]]) + (220,), width=max(2, w // 700))
     img = img.filter(ImageFilter.GaussianBlur(0.7))
-    # craquelure
     cr = value_noise(w, h, 18, 3, seed + 5)
     edges = np.abs(cr - 0.5) < 0.012
     a = np.asarray(img, np.float32)
@@ -111,7 +106,7 @@ def mural_panel(w, h, seed=11, ground=P["lime_white"]):
 
 
 def pigments_macro(w, h, seed=21):
-    img = canvas_texture(w, h, (206, 198, 184), seed, 1.8)  # stone-like slab
+    img = canvas_texture(w, h, (206, 198, 184), seed, 1.8)
     img = pigment_wash(img, (w * 0.5, h * 0.5), w * 0.8, (180, 170, 152), seed, 0.4)
     random.seed(seed)
     mounds = [
@@ -132,12 +127,10 @@ def pigments_macro(w, h, seed=21):
         shade = 0.75 + 0.35 * np.clip(1 - np.sqrt(((xx - cx + r * 0.25) ** 2 + (yy - cy + r * 0.25) ** 2)) / r, 0, 1)
         speck = np.random.default_rng(seed + i).normal(0, 14, (h, w))
         c = np.array(col, np.float32)[None, None] * shade[..., None] + speck[..., None]
-        # shadow
         sd = np.sqrt((xx - cx - r * 0.12) ** 2 + (yy - cy - r * 0.15) ** 2) / (r * 1.1)
         sm = np.clip(1 - sd, 0, 1) ** 1.5 * 0.35
         arr = arr * (1 - sm[..., None])
         arr = arr * (1 - mask[..., None]) + c * mask[..., None]
-        # scattered dust
         dust = (np.random.default_rng(seed + 50 + i).random((h, w)) < 0.004) & (dist < 1.9) & (dist > 1.0)
         arr[dust] = arr[dust] * 0.3 + np.array(col) * 0.7
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))
@@ -167,30 +160,23 @@ def color_field(w, h, seed=31):
     return grain(img, 4, seed)
 
 
-# ---------------------------------------------------------------- spaces
 def room(w, h, art: Image.Image, seed=41, wall=(228, 221, 207), floor=(150, 118, 88), light=1.0,
          back=(0.24, 0.16, 0.76, 0.7), art_box=(0.08, 0.12, 0.92, 0.82), bench=True):
     """One-point perspective gallery/space with artwork covering the back wall."""
     img = Image.new("RGB", (w, h))
     bx0, by0, bx1, by1 = back[0] * w, back[1] * h, back[2] * w, back[3] * h
     d = ImageDraw.Draw(img)
-    # ceiling
     d.polygon([(0, 0), (w, 0), (bx1, by0), (bx0, by0)], fill=tuple(int(c * 0.92) for c in wall))
-    # floor
     d.polygon([(0, h), (w, h), (bx1, by1), (bx0, by1)], fill=floor)
-    # side walls
     d.polygon([(0, 0), (bx0, by0), (bx0, by1), (0, h)], fill=tuple(int(c * 0.82) for c in wall))
     d.polygon([(w, 0), (bx1, by0), (bx1, by1), (w, h)], fill=tuple(int(c * 0.88) for c in wall))
-    # back wall
     d.rectangle([bx0, by0, bx1, by1], fill=wall)
-    # artwork on back wall
     aw, ah = int((bx1 - bx0) * (art_box[2] - art_box[0])), int((by1 - by0) * (art_box[3] - art_box[1]))
     ax, ay = int(bx0 + (bx1 - bx0) * art_box[0]), int(by0 + (by1 - by0) * art_box[1])
     a = art.resize((aw, ah), Image.LANCZOS)
     img.paste(a, (ax, ay))
     arr = np.asarray(img, np.float32)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    # floor planks / texture perspective lines
     fl = Image.fromarray(arr.astype(np.uint8))
     fd = ImageDraw.Draw(fl, "RGBA")
     for i in range(-14, 15):
@@ -198,10 +184,8 @@ def room(w, h, art: Image.Image, seed=41, wall=(228, 221, 207), floor=(150, 118,
         x_near = w / 2 + i * w / 14
         fd.line([(x_far, by1), (x_near, h)], fill=(0, 0, 0, 22), width=2)
     arr = np.asarray(fl, np.float32)
-    # lighting: soft skylight falloff + ambient occlusion in corners
     lightmap = 0.78 + 0.32 * np.exp(-(((xx - w * 0.5) / (w * 0.6)) ** 2 + ((yy - h * 0.25) / (h * 0.7)) ** 2))
     arr *= (lightmap * light)[..., None]
-    # floor reflection of artwork
     refl = a.transpose(Image.FLIP_TOP_BOTTOM).resize((aw, int(ah * 0.35))).filter(ImageFilter.GaussianBlur(12))
     ra = np.asarray(refl, np.float32)
     y0r = int(by1)
@@ -234,13 +218,11 @@ def facade(w, h, art, seed=51):
     wall = canvas_texture(mural.width, mural.height, (200, 190, 172), seed, 2.2)
     mural = Image.blend(mural, multiply_texture(mural, wall, 1.0), 0.5)
     sky.paste(mural, (int(wx0), int(wy0)))
-    # parapet, plinth and windows
     d.rectangle([wx0 - 10, wy0 - h * 0.03, wx1 + 10, wy0], fill=(176, 166, 148))
     d.rectangle([0, wy1, w, h], fill=(120, 108, 92))
     for i in range(3):
         x = wx0 + (wx1 - wx0) * (0.18 + i * 0.32)
         d.rectangle([x, wy1 - h * 0.2, x + w * 0.06, wy1], fill=(40, 36, 32))
-    # human figure for scale (simple silhouette)
     fx, fy = w * 0.72, wy1
     d.ellipse([fx - 9, fy - h * 0.15, fx + 9, fy - h * 0.15 + 18], fill=(25, 22, 18))
     d.rectangle([fx - 10, fy - h * 0.13, fx + 10, fy - h * 0.04], fill=(25, 22, 18))
@@ -256,9 +238,7 @@ def sculpture(w, h, seed=61):
     img = pigment_wash(img, (w * 0.5, h * 0.3), w * 0.5, (236, 230, 218), seed, 0.6)
     arr = np.asarray(img, np.float32)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-    # floor
     arr[int(h * 0.78):] *= 0.82
-    # plinth
     px0, px1, py0 = w * 0.38, w * 0.62, h * 0.6
     arr[int(py0):int(h * 0.82), int(px0):int(px1)] = np.array([236, 232, 224]) * (0.9 + 0.1 * (xx[int(py0):int(h * 0.82), int(px0):int(px1)] - px0) / (px1 - px0))[..., None]
     forms = [
@@ -272,12 +252,10 @@ def sculpture(w, h, seed=61):
         nz = value_noise(w, h, 60, 2, seed + i)
         e = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2 + (nz - 0.5) * 0.5
         m = np.clip((1 - e) * 6, 0, 1)
-        # light from upper-left
         lx = np.clip(1 - (((xx - cx + rx * 0.4) / rx) ** 2 + ((yy - cy + ry * 0.5) / ry) ** 2) * 0.6, 0, 1)
         shade = 0.55 + 0.6 * lx
         c = np.array(col, np.float32)[None, None] * shade[..., None]
         arr = arr * (1 - m[..., None]) + c * m[..., None]
-    # cast shadow on floor
     sd = ((xx - w * 0.6) / (w * 0.22)) ** 2 + ((yy - h * 0.83) / (h * 0.025)) ** 2
     arr *= (1 - np.clip(1 - sd, 0, 1) * 0.35)[..., None]
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.0))
@@ -302,16 +280,14 @@ def exhibition_wall(w, h, works, seed=71):
         frame.paste(Image.new("RGB", (bw - 16, bh - 16), (246, 243, 236)), (8, 8))
         frame.paste(art.resize((bw - mat * 2, bh - mat * 2)), (mat, mat))
         img.paste(frame, (int(x0 * w), int(y0 * h)))
-    # bench-height publication on plinth
     d = ImageDraw.Draw(img, "RGBA")
     d.rectangle([w * 0.74, h * 0.72, w * 0.9, h * 0.9], fill=(240, 237, 230, 255))
     d.polygon([(w * 0.76, h * 0.72), (w * 0.88, h * 0.72), (w * 0.86, h * 0.69), (w * 0.78, h * 0.69)], fill=P["terracotta"] + (255,))
     return vignette(grain(img.filter(ImageFilter.GaussianBlur(0.5)), 4, seed), 0.3)
 
 
-# ---------------------------------------------------------------- process
 def palette_daubs(w, h, seed=81):
-    img = canvas_texture(w, h, (184, 150, 110), seed, 1.4)  # wooden palette ground
+    img = canvas_texture(w, h, (184, 150, 110), seed, 1.4)
     nz = value_noise(w, h, 40, 3, seed)
     arr = np.asarray(img, np.float32)
     yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
@@ -387,7 +363,6 @@ def brushes_jar(w, h, seed=121):
     return vignette(grain(img.filter(ImageFilter.GaussianBlur(0.8)), 5, seed), 0.4)
 
 
-# ---------------------------------------------------------------- ventures
 def digital_grid(w, h, seed=131):
     img = Image.new("RGB", (w, h), (19, 20, 18))
     d = ImageDraw.Draw(img, "RGBA")
@@ -397,7 +372,6 @@ def digital_grid(w, h, seed=131):
     for y in range(0, h, step):
         d.line([(0, y), (w, y)], fill=(250, 248, 243, 16))
     random.seed(seed)
-    # interface fragments
     for i in range(7):
         x0 = random.randrange(0, w - step * 6, step)
         y0 = random.randrange(0, h - step * 4, step)
@@ -406,7 +380,6 @@ def digital_grid(w, h, seed=131):
         for k in range(random.randint(2, 5)):
             yy = y0 + step * 0.5 + k * step * 0.4
             d.line([(x0 + step * 0.4, yy), (x0 + step * 0.4 + random.uniform(0.3, 0.9) * (bw - step), yy)], fill=(250, 248, 243, 90), width=3)
-    # one luminous painted arc: the brand stroke translated to the screen
     pts = [(w * 0.05, h * 0.8), (w * 0.35, h * 0.1), (w * 0.65, h * 0.95), (w * 0.95, h * 0.25)]
     from paint import bezier
 
@@ -431,7 +404,6 @@ def wood(w, h, seed=141):
     arr = light[None, None] * (1 - t[..., None] * 0.55) + dark[None, None] * (t[..., None] * 0.55)
     arr *= (0.92 + fine * 0.16)[..., None]
     img = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
-    # carved channel (sculptural detail)
     d = ImageDraw.Draw(img, "RGBA")
     from paint import bezier
 
@@ -441,7 +413,6 @@ def wood(w, h, seed=141):
     return vignette(grain(img.filter(ImageFilter.GaussianBlur(0.6)), 3, seed), 0.45)
 
 
-# ---------------------------------------------------------------- panorama
 def panorama(w, h, seed=151):
     left = mural_panel(w, h, seed)
     right = gestural_painting(w, h, P["warm_white"], seed + 1, ["terracotta", "ochre", "olive", "charcoal"], n=6)

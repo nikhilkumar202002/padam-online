@@ -10,11 +10,6 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
-/**
- * Desktop: a pinned horizontal walk through the gallery, each work ~72vw wide,
- * images drifting inside their frames for depth. Mobile: a vertical sequence.
- * "View project" opens an accessible preview (project pages come later).
- */
 export function ProjectGallery({ projects }: { projects: Project[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -106,7 +101,6 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
         ref={track}
         className="flex flex-col gap-24 px-[var(--gutter)] py-[clamp(5rem,12vh,9rem)] lg:motion-safe:h-full lg:motion-safe:flex-row lg:motion-safe:items-center lg:motion-safe:gap-[6vw] lg:motion-safe:py-0 lg:motion-safe:pr-[12vw] lg:motion-safe:will-change-transform"
       >
-        {/* intro panel */}
         <div className="shrink-0 lg:max-w-[38vw] lg:motion-safe:w-[38vw] lg:motion-safe:pt-[var(--header-h)]">
           <SectionLabel index="03" title="Selected Works" tone="light" />
           <AnimatedHeading

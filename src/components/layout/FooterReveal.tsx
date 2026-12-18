@@ -3,7 +3,6 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/** Final brand reveal: the stroke that opened the journey sweeps away to unveil the wordmark. */
 export function FooterReveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(

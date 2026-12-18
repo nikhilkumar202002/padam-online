@@ -8,11 +8,6 @@ type Value = { word: string; text: string; tone: string };
 
 const STATEMENT = "Art is a way of seeing the world.";
 
-/**
- * Word-by-word scroll reveal of the statement, then the three values are
- * introduced one at a time on a pinned stage whose ground shifts tone per
- * value while the pigment texture drifts beneath.
- */
 export function PhilosophyStage({ values, children }: { values: readonly Value[]; children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -100,7 +95,6 @@ export function PhilosophyStage({ values, children }: { values: readonly Value[]
         </div>
       </div>
 
-      {/* values */}
       <div data-values className="relative lg:motion-safe:h-[100svh]">
         <ol aria-hidden="true" className="absolute top-1/2 left-[var(--gutter)] hidden -translate-y-1/2 space-y-3 lg:motion-safe:block">
           {values.map((v, i) => (

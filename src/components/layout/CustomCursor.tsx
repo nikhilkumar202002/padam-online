@@ -3,10 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "@/lib/gsap";
 
-/**
- * Fine-pointer only. Native cursor stays everywhere except on elements that
- * declare data-cursor, where a small pigment disc carries a contextual label.
- */
 export function CustomCursor() {
   const ref = useRef<HTMLDivElement>(null);
   const [label, setLabel] = useState("");

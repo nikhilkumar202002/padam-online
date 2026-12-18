@@ -1,6 +1,5 @@
 type Props = { index: string; title: string; tone?: "dark" | "light"; className?: string };
 
-/** "01 / Our Origins" — chapter label, with the brand stroke as a short rule. */
 export function SectionLabel({ index, title, tone = "dark", className = "" }: Props) {
   return (
     <p

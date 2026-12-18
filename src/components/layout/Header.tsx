@@ -5,11 +5,6 @@ import { PadamLogo } from "@/components/ui/PadamLogo";
 import { FullscreenMenu } from "./FullscreenMenu";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 
-/**
- * Transparent over the hero, adapts ink to the section underneath
- * (sections declare data-theme="dark|light"), tucks away on scroll down and
- * returns with a quiet canvas backdrop on scroll up.
- */
 export function Header() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<"dark" | "light">("dark");

@@ -8,11 +8,6 @@ import { BRAND } from "@/content/site";
 import { ROUTES } from "@/content/routes";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
-/**
- * Section 01. Five scenes:
- * 01 first stroke · 02 colour emerges · 03 art takes form ·
- * 04 the tagline · 05 scroll carries the artwork into the canvas below.
- */
 export function CinematicHero() {
   const ref = useRef<HTMLElement>(null);
 
@@ -27,9 +22,7 @@ export function CinematicHero() {
       if (!reduced) {
         gsap.set(stroke, { strokeDasharray: len, strokeDashoffset: len, opacity: 1 });
         intro
-          // 01 — the first stroke
           .to(stroke, { strokeDashoffset: 0, duration: 0.8, ease: "power2.inOut" })
-          // 02 — colour emerges from it
           .to(stroke, { strokeWidth: 60, opacity: 0.9, duration: 0.6 }, "-=0.25")
           .fromTo(
             "[data-pigment]",
@@ -37,11 +30,9 @@ export function CinematicHero() {
             { scale: 1, opacity: 1, duration: 1.1, stagger: 0.08, ease: "expo.out" },
             "<",
           )
-          // 03 — art takes form
           .to("[data-hero-art]", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "power4.inOut" }, "-=0.75")
           .fromTo("[data-hero-img]", { scale: 1.3 }, { scale: 1.06, duration: 1.8, ease: "expo.out" }, "<")
           .to(["[data-hero-stroke-svg]", "[data-pigment]"], { opacity: 0, duration: 0.6 }, "-=1.2")
-          // 04 — the brand statement
           .fromTo(
             "[data-hero-line]",
             { yPercent: 110 },
@@ -55,7 +46,6 @@ export function CinematicHero() {
         else window.addEventListener("padam:intro", play, { once: true });
       }
 
-      // 05 — enter the experience (scroll-linked, reversible)
       const mm = gsap.matchMedia();
       mm.add({ desktop: MQ.desktop, mobile: MQ.mobile }, (ctx) => {
         const desk = ctx.conditions?.desktop;
@@ -84,7 +74,6 @@ export function CinematicHero() {
       aria-labelledby="hero-title"
       className="relative h-[100vh] min-h-[620px] overflow-hidden bg-charcoal text-ivory supports-[height:100svh]:h-[100svh]"
     >
-      {/* Scene 03 artwork */}
       <div data-hero-art className="absolute inset-0">
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image
@@ -103,7 +92,6 @@ export function CinematicHero() {
         className="absolute inset-0 bg-[linear-gradient(90deg,rgb(23_23_19/0.82)_0%,rgb(23_23_19/0.35)_55%,rgb(23_23_19/0.1)_100%),linear-gradient(0deg,rgb(23_23_19/0.75)_0%,transparent_45%)] opacity-100"
       />
 
-      {/* Scenes 01–02: the stroke and the pigments it releases */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
         {[
           ["#a34f35", "-18%", "-8%", "38vmax"],
@@ -129,7 +117,6 @@ export function CinematicHero() {
         </svg>
       </div>
 
-      {/* Copy */}
       <div
         data-hero-copy
         className="relative z-10 flex h-full flex-col justify-end px-[var(--gutter)] pt-[calc(var(--header-h)+2rem)] pb-[clamp(1.5rem,4vh,3rem)]"
@@ -170,7 +157,6 @@ export function CinematicHero() {
         </div>
       </div>
 
-      {/* Scene 05: the warm canvas paints up over the hero, carrying us into Section 02 */}
       <svg
         data-hero-edge
         aria-hidden="true"

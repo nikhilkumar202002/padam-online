@@ -4,7 +4,6 @@ import { useSyncExternalStore } from "react";
 
 const noop = () => () => {};
 
-/** Dynamic copyright year, resolved on the client so the page stays static. */
 export function CurrentYear() {
   const year = useSyncExternalStore(
     noop,

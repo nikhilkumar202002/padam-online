@@ -4,7 +4,6 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { CommunityCollage } from "./CommunityCollage";
 import { EnquiryLink } from "./EnquiryLink";
 
-/** Section 07 — The People Behind Art. No names are invented. */
 export function CreativeCommunity() {
   return (
     <section id="community" data-theme="light" aria-labelledby="community-title" className="relative overflow-hidden bg-canvas px-[var(--gutter)] py-[clamp(6rem,14vh,11rem)]">

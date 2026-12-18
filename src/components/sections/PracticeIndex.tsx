@@ -6,11 +6,6 @@ import { Plus } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import type { Practice } from "@/content/site";
 
-/**
- * Desktop: hovering or focusing a row swaps the sticky preview through a
- * mask wipe and drifts it toward the pointer inside fixed bounds.
- * Touch / small screens: rows are disclosure buttons with inline previews.
- */
 export function PracticeIndex({ practices }: { practices: Practice[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -77,7 +72,6 @@ export function PracticeIndex({ practices }: { practices: Practice[] }) {
                   className={`self-center transition-transform duration-500 lg:hidden ${isOpen ? "rotate-45" : ""}`}
                 />
               </button>
-              {/* desktop: always-visible short description under the active row */}
               <p
                 className={`hidden overflow-hidden pl-[5.5rem] text-ink/70 transition-[max-height,opacity,padding] duration-700 ease-[var(--ease-art)] lg:block ${
                   active === i ? "max-h-24 pb-7 opacity-100" : "max-h-0 opacity-0"
@@ -85,7 +79,6 @@ export function PracticeIndex({ practices }: { practices: Practice[] }) {
               >
                 {p.text}
               </p>
-              {/* mobile disclosure */}
               <div id={`practice-${p.n}`} hidden={!isOpen} className="pb-7 lg:hidden">
                 <p className="text-ink/75">{p.text}</p>
                 <div className="relative mt-5 aspect-[4/3] overflow-hidden">

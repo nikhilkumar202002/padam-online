@@ -51,7 +51,6 @@ export function FullscreenMenu({ open, onClose, returnFocusTo }: Props) {
     }
   }, [open, stop, start, returnFocusTo]);
 
-  // Escape + focus trap
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {

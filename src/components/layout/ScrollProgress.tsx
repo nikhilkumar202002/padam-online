@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { CHAPTERS } from "@/content/site";
 
-/** Desktop-only chapter indicator: current chapter + whole-journey progress. */
 export function ScrollProgress() {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);

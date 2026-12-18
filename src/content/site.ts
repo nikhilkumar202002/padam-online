@@ -1,12 +1,3 @@
-/**
- * Single source of truth for homepage copy and structured content.
- *
- * Anything marked `placeholder: true` (or living under PLACEHOLDER_*) is a
- * dummy value supplied for the prototype, as requested by the client. It must
- * be replaced with verified information before launch. Nothing here claims a
- * completed project, client, award or statistic.
- */
-
 export const BRAND = {
   legalName: "PADAMONLINE UM PRIVATE LIMITED",
   name: "Padam Online",
@@ -16,11 +7,9 @@ export const BRAND = {
   positioning:
     "Art-led Spatial Design, Creative Art Installations & Artistic Experiences.",
   location: "Kerala, India",
-  /** Canonical domain is not confirmed yet. Set NEXT_PUBLIC_SITE_URL when it is. */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
-/** DUMMY contact details — the client asked for placeholders for now. */
 export const CONTACT = {
   placeholder: true,
   email: "hello@example.com",
@@ -45,7 +34,6 @@ export const NAV: NavItem[] = [
   { label: "Contact", href: "#contact", chapter: "09" },
 ];
 
-/** Chapters drive the desktop progress indicator. Order = page order. */
 export const CHAPTERS = [
   { id: "top", label: "The First Stroke" },
   { id: "origins", label: "Our Origins" },
@@ -66,14 +54,9 @@ export type Project = {
   location?: string;
   image: string;
   alt: string;
-  /** Conceptual artwork stands in for real project photography. */
   placeholder: true;
 };
 
-/**
- * PLACEHOLDER projects: one per portfolio category, using original conceptual
- * artwork. Titles are descriptive of the category, not of real commissions.
- */
 export const PROJECTS: Project[] = [
   {
     slug: "public-art",
@@ -185,10 +168,6 @@ export const COMMUNITY_IMAGES = [
   { src: "/art/community/process.webp", alt: "Paintbrushes with wet paint across a canvas", caption: "Collaborative process", w: 1400, h: 1000 },
 ] as const;
 
-/**
- * Venture URLs are NOT verified yet. `href: null` renders the CTA as a
- * non-link "coming soon" label rather than inventing a URL.
- */
 export const VENTURES = [
   {
     key: "domain-dude",

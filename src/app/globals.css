@@ -1,11 +1,5 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   Padam creative system
-   Palette: the logo is a monochrome thin-line wordmark, so the logo
-   gives us charcoal + warm white; the pigment accents are drawn from
-   natural earth colours (brief palette, confirmed against the logo).
-------------------------------------------------------------------- */
 @theme {
   --color-canvas: #f3efe6;
   --color-ivory: #faf8f3;
@@ -63,7 +57,6 @@ body {
   outline-offset: 4px;
 }
 
-/* Lenis */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -79,7 +72,6 @@ html.lenis body {
 }
 
 @layer components {
-/* ------------------------------------------------------------------ type */
 .display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -98,7 +90,6 @@ html.lenis body {
   line-height: 1.6;
 }
 
-/* Line masks for typographic reveals. Content is visible without JS. */
 .line-mask {
   display: block;
   overflow: hidden;
@@ -110,7 +101,6 @@ html.lenis body {
   will-change: transform;
 }
 
-/* JS-on states: elements hidden only once JS has confirmed it will animate. */
 .js [data-reveal="lines"] .line-mask > span {
   transform: translate3d(0, 105%, 0);
 }
@@ -123,7 +113,6 @@ html.lenis body {
   opacity: 1 !important;
 }
 
-/* ------------------------------------------------------------------ texture */
 .grain::after {
   content: "";
   position: absolute;
@@ -135,7 +124,6 @@ html.lenis body {
   opacity: 0.55;
 }
 
-/* ------------------------------------------------------------------ links */
 .link-stroke {
   position: relative;
   display: inline-flex;
@@ -160,7 +148,6 @@ html.lenis body {
   transform: scaleX(1);
 }
 
-/* ------------------------------------------------------------------ forms */
 .field {
   position: relative;
   display: block;
@@ -210,7 +197,6 @@ html.lenis body {
 
 }
 
-/* ------------------------------------------------------------------ misc */
 .cursor-none-fine {
   cursor: auto;
 }
@@ -237,12 +223,10 @@ html.lenis body {
   display: none;
 }
 
-/* Preloader only exists when JS runs and it hasn't played this session */
 .js:not(.intro-seen):not(.reduced-motion) .preloader {
   display: flex;
 }
 
-/* Hero intro start-states (JS only) */
 .js:not(.reduced-motion) [data-hero-art] {
   clip-path: inset(49.5% 0% 49.5% 0%);
 }

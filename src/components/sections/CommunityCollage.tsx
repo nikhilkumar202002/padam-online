@@ -6,7 +6,6 @@ import { gsap, useGSAP, MQ } from "@/lib/gsap";
 
 type Img = { src: string; alt: string; caption: string; w: number; h: number };
 
-// Final editorial composition (desktop), as % of the collage box.
 const SLOTS = [
   "lg:left-[0%] lg:top-[10%] lg:w-[40%]",
   "lg:left-[44%] lg:top-[0%] lg:w-[22%]",
@@ -14,7 +13,6 @@ const SLOTS = [
   "lg:left-[30%] lg:top-[50%] lg:w-[20%]",
   "lg:left-[54%] lg:top-[58%] lg:w-[28%]",
 ];
-// Where each image starts, scattered (x%, y%, rotation).
 const SCATTER: [number, number, number][] = [
   [-30, 40, -6],
   [10, -60, 5],
@@ -23,7 +21,6 @@ const SCATTER: [number, number, number][] = [
   [30, 80, 4],
 ];
 
-/** Images begin scattered and gradually assemble into one collective composition. */
 export function CommunityCollage({ images }: { images: readonly Img[] }) {
   const ref = useRef<HTMLDivElement>(null);
 

@@ -6,7 +6,6 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ArtisticStroke } from "@/components/ui/ArtisticStroke";
 import { PracticeIndex } from "./PracticeIndex";
 
-/** Section 05 — an editorial index of creative practices. */
 export function CreativePractices() {
   return (
     <section id="practices" data-theme="light" aria-labelledby="practices-title" className="relative bg-canvas px-[var(--gutter)] py-[clamp(6rem,14vh,11rem)]">

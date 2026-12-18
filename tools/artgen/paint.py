@@ -113,7 +113,6 @@ def brush_stroke(
         prev = None
         for i in range(start, end):
             t = i / n
-            # taper both ends
             tp = min(1.0, t / taper if taper else 1, (1 - t) / taper if taper else 1)
             o = off * (0.35 + 0.65 * tp)
             p = path[i] + norm[i] * o

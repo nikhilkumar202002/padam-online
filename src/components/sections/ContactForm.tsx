@@ -145,7 +145,6 @@ export function ContactForm() {
         )}
       </label>
 
-      {/* spam protection */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
           Leave this empty

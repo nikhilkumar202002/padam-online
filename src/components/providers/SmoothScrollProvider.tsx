@@ -17,7 +17,6 @@ const ScrollContext = createContext<ScrollApi>({
   start: () => {},
 });
 
-/** One Lenis instance for the whole site, driven by GSAP's ticker. */
 export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const reduced = useReducedMotion();
   const lenisRef = useRef<Lenis | null>(null);
@@ -44,10 +43,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     };
   }, [reduced]);
 
-  // Refresh trigger positions once fonts settle (display type changes heights).
-  // Recompute trigger positions once fonts and images have settled. Triggers
-  // created ahead of the sections (e.g. the progress indicator) declare a low
-  // refreshPriority so they are measured after the pins above them.
   useEffect(() => {
     const settle = () => ScrollTrigger.refresh();
     const id = requestAnimationFrame(settle);

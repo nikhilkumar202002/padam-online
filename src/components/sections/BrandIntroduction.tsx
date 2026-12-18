@@ -4,7 +4,6 @@ import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ROUTES } from "@/content/routes";
 import { CanvasToSpace } from "./CanvasToSpace";
 
-/** Section 03 — About Padam: the canvas becomes a wall, the wall becomes a space. */
 export function BrandIntroduction() {
   return (
     <section id="about" data-theme="light" aria-labelledby="about-title" className="relative bg-ivory">

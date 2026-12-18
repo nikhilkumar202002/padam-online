@@ -4,11 +4,6 @@ import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 
-/**
- * A wide artwork that moves, as you scroll, from a mural-like traditional
- * texture (left) to contemporary gesture (right). One continuous line
- * crosses the whole composition.
- */
 export function BeyondPanorama() {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(

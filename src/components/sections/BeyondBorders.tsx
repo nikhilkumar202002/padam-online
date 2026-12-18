@@ -3,7 +3,6 @@ import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { BeyondPanorama } from "./BeyondPanorama";
 import { EnquiryLink } from "./EnquiryLink";
 
-/** Section 09 — Global Possibilities. Ambition, stated without unverified claims. */
 export function BeyondBorders() {
   return (
     <section id="beyond" data-theme="light" aria-labelledby="beyond-title" className="relative bg-canvas pb-[clamp(6rem,14vh,11rem)]">

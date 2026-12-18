@@ -15,7 +15,6 @@ export type FieldErrors = Partial<Record<keyof EnquiryFields, string>>;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^[+()\-.\s\d]{6,20}$/;
 
-/** Shared by the browser (instant feedback) and the server action (authority). */
 export function validateEnquiry(f: EnquiryFields): FieldErrors {
   const e: FieldErrors = {};
   if (f.name.trim().length < 2) e.name = "Please tell us your full name.";

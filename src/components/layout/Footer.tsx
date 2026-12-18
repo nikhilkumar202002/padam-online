@@ -79,7 +79,6 @@ export function Footer() {
           © <CurrentYear /> {BRAND.legalName} · {BRAND.location}
         </p>
         <p className="flex gap-6">
-          {/* Legal pages are not written yet; these open the contact section instead of a broken route. */}
           <a className="link-stroke" href="#contact" title="Privacy Policy — available on request until published">
             Privacy Policy
           </a>

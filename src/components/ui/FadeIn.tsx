@@ -3,7 +3,6 @@
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/** Quiet opacity reveal for supporting copy. Used sparingly. */
 export function FadeIn({
   children,
   className = "",

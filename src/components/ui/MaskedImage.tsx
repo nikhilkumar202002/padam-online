@@ -10,7 +10,6 @@ type Props = {
   sizes: string;
   className?: string;
   imgClassName?: string;
-  /** Reveal direction of the clip mask. */
   from?: "bottom" | "top" | "left" | "right" | "brush";
   parallax?: number;
   priority?: boolean;
@@ -24,7 +23,6 @@ const CLIP: Record<string, string> = {
   top: "inset(0% 0% 100% 0%)",
   left: "inset(0% 100% 0% 0%)",
   right: "inset(0% 0% 0% 100%)",
-  // an organic, slanted "brush" wipe expressed as a polygon
   brush: "polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)",
 };
 const OPEN: Record<string, string> = {
@@ -35,10 +33,6 @@ const OPEN: Record<string, string> = {
   brush: "polygon(0% 100%, 0% -20%, 130% -20%, 100% 100%)",
 };
 
-/**
- * Image revealed through a mask, with a gentle settle in scale and an
- * optional scroll parallax. Uses next/image for responsive, lazy delivery.
- */
 export function MaskedImage({
   src,
   alt,

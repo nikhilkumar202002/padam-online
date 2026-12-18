@@ -41,7 +41,6 @@ export const metadata: Metadata = {
     "Creative art installations",
     "International art commissions",
   ],
-  // Canonical is only emitted once the official domain is configured.
   alternates: process.env.NEXT_PUBLIC_SITE_URL ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
@@ -66,11 +65,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/**
- * Runs before paint: marks JS as available (so reveal start-states apply only
- * when animations will actually run), honours reduced motion, and skips the
- * preloader after the first visit in this tab session.
- */
 const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('reduced-motion');if(sessionStorage.getItem('padam-intro'))d.classList.add('intro-seen');}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

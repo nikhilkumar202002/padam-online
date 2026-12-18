@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ENQUIRY_EVENT } from "@/content/routes";
 
-/** CTA that glides to the contact form and pre-selects an enquiry type. */
 export function EnquiryLink({
   type,
   children,

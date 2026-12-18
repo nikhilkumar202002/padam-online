@@ -4,11 +4,6 @@ import Image from "next/image";
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
 
-/**
- * The framed painting on the right is in fact a close crop of the back wall
- * of a space. Scrolling widens the frame to the full viewport while the camera
- * pulls back, so the canvas literally becomes the wall of a room.
- */
 export function CanvasToSpace({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -74,7 +69,6 @@ export function CanvasToSpace({ children }: { children: ReactNode }) {
           />
         </div>
         <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden h-full w-full text-ivory/70 lg:block" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
-          {/* architectural outline of the room, drawn once the space is revealed */}
           <path
             data-c2s-outline
             pathLength={1}

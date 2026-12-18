@@ -15,7 +15,6 @@ import { BeyondBorders } from "@/components/sections/BeyondBorders";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { BRAND, CONTACT } from "@/content/site";
 
-/** "The Art of Becoming" — one continuous journey from a single stroke to a world of possibilities. */
 export default function Home() {
   const orgJsonLd = {
     "@context": "https://schema.org",
@@ -27,7 +26,6 @@ export default function Home() {
     url: BRAND.siteUrl,
     logo: `${BRAND.siteUrl}/brand/padam-logo.svg`,
     address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
-    // Contact details and social profiles are intentionally omitted until verified.
     ...(CONTACT.placeholder ? {} : { email: CONTACT.email, telephone: CONTACT.phone, sameAs: CONTACT.socials.map((s) => s.href) }),
   };
 

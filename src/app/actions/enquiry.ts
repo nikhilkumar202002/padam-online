@@ -11,18 +11,9 @@ export type EnquiryState =
 
 const MIN_FILL_MS = 2500;
 
-/**
- * Server-side validation + spam checks, then delivery to the configured
- * enquiry endpoint. No endpoint configured → we say so honestly and never
- * pretend the message was delivered.
- *
- * Configure with ENQUIRY_WEBHOOK_URL (any HTTPS endpoint accepting JSON,
- * e.g. a form service, CRM webhook or automation tool).
- */
 export async function submitEnquiry(_prev: EnquiryState, data: FormData): Promise<EnquiryState> {
   const get = (k: string) => String(data.get(k) ?? "").slice(0, 5000);
 
-  // Spam protection: honeypot + minimum time on form.
   if (get("website")) return { status: "sent", message: "Thank you." };
   const started = Number(get("started"));
   if (started && Date.now() - started < MIN_FILL_MS) {
