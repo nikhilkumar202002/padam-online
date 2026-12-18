@@ -4,7 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { AnimatedHeading } from "@/components/ui/AnimatedHeading";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { ArtisticStroke } from "@/components/ui/ArtisticStroke";
-import { PracticeIndex } from "./PracticeIndex";
+import { PracticeCorridor } from "./PracticeCorridor";
 
 export function CreativePractices() {
   return (
@@ -26,7 +26,7 @@ export function CreativePractices() {
         </p>
       </div>
 
-      <PracticeIndex practices={PRACTICES} />
+      <PracticeCorridor practices={PRACTICES} />
 
       <div className="mt-16 flex justify-end">
         <MagneticButton href={ROUTES.practices} variant="solid" cursor="Explore">

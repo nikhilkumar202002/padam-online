@@ -1,14 +1,14 @@
 # Asset manifest
 
-Photography under `public/art/` comes from [Unsplash](https://unsplash.com) ([Unsplash License](https://unsplash.com/license): free to use commercially; credit is appreciated, not required). Each file is cropped by Unsplash's image CDN to the size the layout expects. These are **stock stand-ins**: none of them shows Padam's own projects, people or studio. The portfolio and community sections say so in the UI.
+Photography under `public/art/` comes from [Unsplash](https://unsplash.com) ([Unsplash License](https://unsplash.com/license): free to use commercially; credit is appreciated, not required). Each file is cropped by Unsplash's image CDN to the size the layout expects. These are **stock stand-ins**: none of them shows Padam's own projects, people or studio. The Roots section uses photos of Kerala's Theyyam and Kathakali traditions to reflect the brand's heritage; they are not Padam's work. The portfolio and community sections say so in the UI.
 
 | Path | Source | Photographer |
 |---|---|---|
 | `public/art/hero/hero-artwork.webp` | [photo-1566410824233-a8011929225c](https://images.unsplash.com/photo-1566410824233-a8011929225c) | Pawel Czerwinski |
 | `public/art/hero/hero-artwork-sm.webp` | [photo-1566410824233-a8011929225c](https://images.unsplash.com/photo-1566410824233-a8011929225c) | Pawel Czerwinski |
-| `public/art/roots/mural-study.webp` | [photo-1715627157123-7412d39df0d6](https://images.unsplash.com/photo-1715627157123-7412d39df0d6) | Art Institute of Chicago |
-| `public/art/roots/pigments.webp` | [photo-1560130055-e3306e04884b](https://images.unsplash.com/photo-1560130055-e3306e04884b) | Igor Rand |
-| `public/art/roots/brushwork.webp` | [photo-1541961017774-22349e4a1262](https://images.unsplash.com/photo-1541961017774-22349e4a1262) | Steve A Johnson |
+| `public/art/roots/mural-study.webp` | [photo-1679304333721-e1a600bef1bc](https://images.unsplash.com/photo-1679304333721-e1a600bef1bc) | Dhanasree S Kumar |
+| `public/art/roots/pigments.webp` | [photo-1543198926-22fea2a870dd](https://images.unsplash.com/photo-1543198926-22fea2a870dd) | Manyu Varma |
+| `public/art/roots/brushwork.webp` | [photo-1786644849913-8107d8179364](https://images.unsplash.com/photo-1786644849913-8107d8179364) | Chethan Kanakamurthy |
 | `public/art/roots/contemporary.webp` | [photo-1533208087231-c3618eab623c](https://images.unsplash.com/photo-1533208087231-c3618eab623c) | Steve A Johnson |
 | `public/art/intro/canvas.webp` | [photo-1612538498613-35c5c8d675c4](https://images.unsplash.com/photo-1612538498613-35c5c8d675c4) | Annie Spratt |
 | `public/art/intro/space.webp` | [photo-1735605917461-4c1b77a6616f](https://images.unsplash.com/photo-1735605917461-4c1b77a6616f) | Neon Wang |

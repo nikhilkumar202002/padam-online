@@ -72,6 +72,11 @@ html.lenis body {
 }
 
 @layer components {
+.corridor-tick.is-active {
+  width: 3.5rem;
+  background-color: var(--color-terracotta);
+}
+
 .display {
   font-family: var(--font-display);
   font-weight: 400;
@@ -227,9 +232,6 @@ html.lenis body {
   display: flex;
 }
 
-.js:not(.reduced-motion) [data-hero-art] {
-  clip-path: inset(49.5% 0% 49.5% 0%);
-}
 .js:not(.reduced-motion) [data-hero-fade] {
   opacity: 0;
 }

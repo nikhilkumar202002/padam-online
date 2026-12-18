@@ -8,17 +8,17 @@ import Image from "next/image";
 const LAYERS = [
   {
     src: "/art/roots/mural-study.webp",
-    alt: "Traditional Indian painting of a blue deity playing a flute among women, in green, ochre and red",
+    alt: "A Theyyam performer of North Kerala in a towering red headdress and ornamented costume",
     cls: "left-[4%] top-[4%] w-[46%] aspect-[4/5]",
   },
   {
     src: "/art/roots/pigments.webp",
-    alt: "Daubs of terracotta-red powder pigment scattered on a pale surface",
+    alt: "Close view of a Theyyam performer's face, painted in fine red and black patterns",
     cls: "right-[2%] top-[12%] w-[44%] aspect-[4/3]",
   },
   {
     src: "/art/roots/brushwork.webp",
-    alt: "Close view of thick, layered brushstrokes in red, orange, teal and yellow",
+    alt: "A Kathakali performer with green face paint and a tall crown, before carved wooden walls",
     cls: "left-[26%] bottom-[2%] w-[34%] aspect-[7/9]",
   },
   {
