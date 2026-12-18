@@ -39,7 +39,7 @@ export function CreativeVentures() {
                 from={dark ? "left" : "bottom"}
                 parallax={0.06}
               />
-              <div className={`mt-6 grid gap-4 border-t pt-6 ${dark ? "border-charcoal/30" : "border-terracotta/40"}`}>
+              <div className="mt-6 grid gap-4">
                 <p className={`label ${dark ? "text-charcoal/70" : "text-terracotta"}`}>{v.kicker}</p>
                 <h3 id={`venture-${v.key}`} className={dark ? "text-[clamp(1.6rem,2.4vw,2.4rem)] font-light tracking-tight" : "display text-[clamp(2rem,3vw,3rem)] leading-none"}>
                   {v.name}

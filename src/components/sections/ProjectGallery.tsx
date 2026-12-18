@@ -147,7 +147,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 View Project <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" />
               </span>
             </button>
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3 border-t border-ivory/15 pt-5">
+            <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
               <h3 id={`work-title-${p.slug}`} className="display text-[clamp(1.8rem,3vw,3.25rem)] leading-none">
                 {p.title}
               </h3>
