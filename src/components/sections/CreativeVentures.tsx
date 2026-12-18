@@ -54,11 +54,7 @@ export function CreativeVentures() {
                     {v.cta} <ArrowUpRight size={14} strokeWidth={1.25} aria-hidden="true" />
                     <span className="sr-only">(opens in a new tab)</span>
                   </a>
-                ) : (
-                  <p className="label mt-2 text-charcoal/70">
-                    {v.cta} · <span className="normal-case tracking-normal">website link coming soon</span>
-                  </p>
-                )}
+                ) : null}
               </div>
             </article>
           );

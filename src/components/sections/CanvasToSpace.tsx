@@ -33,7 +33,6 @@ export function CanvasToSpace({ children }: { children: ReactNode }) {
         tl.to("[data-c2s-copy]", { xPercent: -18, opacity: 0, duration: 0.9 }, 0.15)
           .to("[data-c2s-media]", { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power2.inOut" }, 0.2)
           .to("[data-c2s-img]", { scale: 1, xPercent: 0, duration: 1.6, ease: "power2.inOut" }, 0.25)
-          .fromTo("[data-c2s-caption]", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4 }, 1.4)
           .fromTo("[data-c2s-outline]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9 }, 1.1);
       });
       mm.add(MQ.mobile, () => {
@@ -87,9 +86,6 @@ export function CanvasToSpace({ children }: { children: ReactNode }) {
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        <p data-c2s-caption className="label absolute bottom-6 left-[var(--gutter)] text-ivory opacity-100 lg:opacity-0">
-          Canvas → Wall → Space · conceptual visual
-        </p>
       </div>
     </div>
   );

@@ -42,9 +42,6 @@ export function ContactSection() {
               <dd className="mt-1 text-lg">{CONTACT.address}</dd>
             </div>
           </dl>
-          {CONTACT.placeholder && (
-            <p className="label mt-8 text-[0.625rem] text-ochre/80">Sample contact details · to be replaced before launch</p>
-          )}
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <ContactForm />

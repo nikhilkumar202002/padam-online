@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     title: "A Wall That Speaks",
     category: "Public Art Projects",
     image: "/art/portfolio/public-art.webp",
-    alt: "Stock photo: a large painted mural of a woman's face across a building wall",
+    alt: "A large painted mural of a woman's face across a building wall",
     placeholder: true,
   },
   {
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     title: "Corridors of Imagination",
     category: "Institutional Projects",
     image: "/art/portfolio/institutional.webp",
-    alt: "Stock photo: a modern lobby with artwork beside the elevators",
+    alt: "A modern lobby with artwork beside the elevators",
     placeholder: true,
   },
   {
@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     title: "Rooms That Hold a Story",
     category: "Artistic Interiors & Exteriors",
     image: "/art/portfolio/interiors.webp",
-    alt: "Stock photo: an interior wall with a lamp and framed pictures",
+    alt: "An interior wall with a lamp and framed pictures",
     placeholder: true,
   },
   {
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     title: "Balance, in Earth Tones",
     category: "Sculptures & Installations",
     image: "/art/portfolio/sculpture.webp",
-    alt: "Stock photo: visitors among sculptures in a museum gallery",
+    alt: "Visitors among sculptures in a museum gallery",
     placeholder: true,
   },
   {
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
     title: "A Salon of Gestures",
     category: "Exhibitions & Publications",
     image: "/art/portfolio/exhibitions.webp",
-    alt: "Stock photo: a visitor looking at framed paintings in a gallery",
+    alt: "A visitor looking at framed paintings in a gallery",
     placeholder: true,
   },
 ];
@@ -178,11 +178,11 @@ export const VALUES = [
 ] as const;
 
 export const COMMUNITY_IMAGES = [
-  { src: "/art/community/mural-execution.webp", alt: "Stock photo: an artist on a ladder painting a large mural", caption: "Mural execution", w: 1600, h: 1100 },
-  { src: "/art/community/palette.webp", alt: "Stock photo: paintbrushes on a palette of mixed colours", caption: "Material preparation", w: 1200, h: 1500 },
-  { src: "/art/community/materials.webp", alt: "Stock photo: jars of natural dyes and pigments on a windowsill", caption: "Natural pigments", w: 1200, h: 1200 },
-  { src: "/art/community/studio.webp", alt: "Stock photo: paintbrushes gathered in a glass jar", caption: "In the studio", w: 1100, h: 1400 },
-  { src: "/art/community/process.webp", alt: "Stock photo: paintbrushes with wet paint across a canvas", caption: "Collaborative process", w: 1400, h: 1000 },
+  { src: "/art/community/mural-execution.webp", alt: "An artist on a ladder painting a large mural", caption: "Mural execution", w: 1600, h: 1100 },
+  { src: "/art/community/palette.webp", alt: "Paintbrushes on a palette of mixed colours", caption: "Material preparation", w: 1200, h: 1500 },
+  { src: "/art/community/materials.webp", alt: "Jars of natural dyes and pigments on a windowsill", caption: "Natural pigments", w: 1200, h: 1200 },
+  { src: "/art/community/studio.webp", alt: "Paintbrushes gathered in a glass jar", caption: "In the studio", w: 1100, h: 1400 },
+  { src: "/art/community/process.webp", alt: "Paintbrushes with wet paint across a canvas", caption: "Collaborative process", w: 1400, h: 1000 },
 ] as const;
 
 /**

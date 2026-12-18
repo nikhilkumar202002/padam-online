@@ -117,9 +117,6 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
           <p className="lead mt-8 max-w-sm text-ivory/70">
             A selection of artistic explorations across spaces, institutions, materials and creative disciplines.
           </p>
-          <p className="label mt-6 max-w-sm text-[0.625rem] leading-relaxed text-ochre/90">
-            Placeholder showcase · stock photography (Unsplash) stands in until project photography is supplied
-          </p>
           <div className="mt-10">
             <MagneticButton onClick={toFirstWork} variant="outline" tone="light" cursor="Drag">
               Explore Our Portfolio
@@ -162,7 +159,7 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
               </h3>
               <p className="label text-ivory/60">
                 {p.category}
-                {p.location ? ` · ${p.location}` : ""} · <span className="text-ochre">Placeholder</span>
+                {p.location ? ` · ${p.location}` : ""}
               </p>
             </div>
           </article>
@@ -195,10 +192,6 @@ export function ProjectGallery({ projects }: { projects: Project[] }) {
                 <h3 id="work-dialog-title" className="display mt-3 text-[clamp(2rem,4vw,3.5rem)] leading-none">
                   {active.title}
                 </h3>
-                <p className="mt-5 max-w-lg text-ivory/70">
-                  This is a placeholder showcase built from original conceptual artwork. The full project story,
-                  photography and verified details will appear here once provided.
-                </p>
               </div>
               <button type="button" onClick={close} className="label flex items-center gap-2 text-ivory/80 hover:text-ivory" autoFocus>
                 Close <X size={16} strokeWidth={1.25} aria-hidden="true" />

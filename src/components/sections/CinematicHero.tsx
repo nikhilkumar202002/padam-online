@@ -84,7 +84,7 @@ export function CinematicHero() {
       aria-labelledby="hero-title"
       className="relative h-[100vh] min-h-[620px] overflow-hidden bg-charcoal text-ivory supports-[height:100svh]:h-[100svh]"
     >
-      {/* Scene 03 artwork (conceptual, generated) */}
+      {/* Scene 03 artwork */}
       <div data-hero-art className="absolute inset-0">
         <div data-hero-img className="absolute inset-0 will-change-transform">
           <Image

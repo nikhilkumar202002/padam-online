@@ -114,7 +114,6 @@ export function PracticeIndex({ practices }: { practices: Practice[] }) {
           </div>
           <p className="label mt-4 flex justify-between text-charcoal/70">
             <span className="tabular-nums text-terracotta">{practices[active].n} / 07</span>
-            <span>Conceptual visual</span>
           </p>
         </div>
       </div>

@@ -9,25 +9,21 @@ const LAYERS = [
   {
     src: "/art/roots/mural-study.webp",
     alt: "Traditional Indian painting of a blue deity playing a flute among women, in green, ochre and red",
-    caption: "Traditional pigments · mural study",
     cls: "left-[4%] top-[4%] w-[46%] aspect-[4/5]",
   },
   {
     src: "/art/roots/pigments.webp",
     alt: "Daubs of terracotta-red powder pigment scattered on a pale surface",
-    caption: "Natural earth pigments",
     cls: "right-[2%] top-[12%] w-[44%] aspect-[4/3]",
   },
   {
     src: "/art/roots/brushwork.webp",
     alt: "Close view of thick, layered brushstrokes in red, orange, teal and yellow",
-    caption: "Brushwork, macro",
     cls: "left-[26%] bottom-[2%] w-[34%] aspect-[7/9]",
   },
   {
     src: "/art/roots/contemporary.webp",
     alt: "Contemporary abstract painting in blue, orange and white",
-    caption: "Contemporary expression",
     cls: "right-[6%] bottom-[6%] w-[36%] aspect-[4/3]",
   },
 ];
@@ -71,8 +67,7 @@ export function RootsComposition({ children }: { children: ReactNode }) {
         });
         tl.to(thread, { strokeDashoffset: 0, duration: 2.4 }, 0.2)
           // traditional → contemporary: the mural study recedes as the contemporary piece arrives
-          .to(layers[0], { yPercent: -6, opacity: 0.55, duration: 1 }, 1.8)
-          .to("[data-layer-caption]", { opacity: 1, duration: 0.4, stagger: 0.5 }, 0.5);
+          .to(layers[0], { yPercent: -6, opacity: 0.55, duration: 1 }, 1.8);
         // subtle depth
         layers.forEach((layer, i) => tl.to(layer, { y: -40 * (i % 2 ? 1 : 0.5), duration: 2.6 }, 0));
       });
@@ -103,9 +98,6 @@ export function RootsComposition({ children }: { children: ReactNode }) {
               <div data-layer-img className="absolute inset-0">
                 <Image src={l.src} alt={l.alt} fill sizes="(min-width:1024px) 30vw, 90vw" className="object-cover" />
               </div>
-              <figcaption data-layer-caption className="label absolute bottom-3 left-3 bg-canvas/90 px-2 py-1 text-[0.625rem] text-charcoal/80 lg:opacity-0">
-                {l.caption}
-              </figcaption>
             </figure>
           ))}
         </div>
@@ -121,7 +113,6 @@ export function RootsComposition({ children }: { children: ReactNode }) {
                 className={i % 3 === 0 ? "aspect-[4/3]" : "aspect-[4/5]"}
                 from={i % 2 ? "left" : "brush"}
               />
-              <figcaption className="label mt-2 text-[0.625rem] text-charcoal/70">{l.caption}</figcaption>
             </figure>
           ))}
         </div>
