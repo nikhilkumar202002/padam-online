@@ -6,9 +6,9 @@ import { gsap, useGSAP } from "@/lib/gsap";
 const PANELS = 5;
 const INK = "#171713";
 const FONT_TIMEOUT = 1500;
-const PEN_SPEED = 560; // viewBox units per second
+const PEN_SPEED = 700; // viewBox units per second
 const PEN_LIFT = 0.06; // pause between strokes, seconds
-const NIB = 12; // width of the pen that uncovers the glyphs
+const NIB = 16; // width of the pen that uncovers the glyphs
 
 // Centre-lines of "Padam" set in Great Vibes at 150px (x=300, y=150 in a 600×230 viewBox),
 // in the order a hand would write them. Drawn as a mask, they reveal the real glyphs
@@ -27,6 +27,15 @@ const PEN_STROKES = [
   // m
   "M436 101 C434.8 102.5 434.3 102 429 110 C423.7 118 407.2 144.2 404 149 C400.8 153.8 403.6 145.6 410 138.8 C416.4 132 434.8 114.1 442.4 108 C450 101.9 454.7 99.3 455.6 102 C456.5 104.7 451.2 116.2 448 124 C444.8 131.8 437.4 147.3 436.5 149 C435.6 150.7 437 141.2 442.4 134.4 C447.8 127.6 461.7 113.4 468.8 108 C475.9 102.6 483.5 99.3 485 102 C486.5 104.7 481.3 117.1 477.6 124 C473.9 130.9 464.5 138.9 463 143.2 C461.5 147.5 465.9 149.8 468.8 150 C471.7 150.3 476.4 149.3 480.6 144.7 C484.8 140.1 491.6 126.3 493.8 122.6",
 ];
+
+const wordProps = {
+  x: 300,
+  y: 150,
+  textAnchor: "middle",
+  fontSize: 150,
+  fill: INK,
+  style: { fontFamily: "var(--font-script), cursive" },
+} as const;
 
 const announce = () => {
   document.documentElement.dataset.introDone = "1";
@@ -91,13 +100,16 @@ export function ArtisticPreloader() {
       gsap.set(flourish, {
         strokeDasharray: flourishLen,
         strokeDashoffset: flourishLen,
+        visibility: "hidden",
       });
 
-      tl.to(
-        flourish,
-        { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" },
-        ">0.05",
-      )
+      tl.to("[data-ink]", { opacity: 1, duration: 0.35, ease: "power1.out" }, "-=0.15")
+        .set(flourish, { visibility: "visible" }, "<")
+        .to(
+          flourish,
+          { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" },
+          "<",
+        )
         .add(announce, "+=0.35")
         .to(
           "[data-content]",
@@ -176,22 +188,17 @@ export function ArtisticPreloader() {
             </mask>
           </defs>
 
-          <text
-            data-word
-            x="300"
-            y="150"
-            textAnchor="middle"
-            fontSize="150"
-            fill={INK}
-            mask="url(#pl-pen)"
-            style={{ fontFamily: "var(--font-script), cursive" }}
-          >
+          <text data-word {...wordProps} mask="url(#pl-pen)">
+            Padam
+          </text>
+          {/* Settles the finished word, covering any hairline the pen paths miss. */}
+          <text data-ink {...wordProps} opacity="0">
             Padam
           </text>
 
           <path
             data-flourish
-            d="M150 192 C 230 206, 330 182, 420 184 S 510 196, 548 172 C 560 164, 552 156, 540 164"
+            d="M135 190 C 215 204, 315 180, 405 182 S 485 194, 520 170 C 532 162, 524 154, 512 162"
             fill="none"
             stroke="var(--color-terracotta)"
             strokeWidth="2"
