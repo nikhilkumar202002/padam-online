@@ -1,6 +1,6 @@
 import { asset } from "@/lib/asset";
 import type { Metadata, Viewport } from "next";
-import { Italiana, Manrope } from "next/font/google";
+import { Great_Vibes, Italiana, Manrope } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/content/site";
 import { ReducedMotionProvider } from "@/components/providers/ReducedMotionProvider";
@@ -11,6 +11,13 @@ const italiana = Italiana({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-italiana",
+});
+
+const greatVibes = Great_Vibes({
+  weight: "400",
+  subsets: ["latin"],
+  display: "block",
+  variable: "--font-script",
 });
 
 const manrope = Manrope({
@@ -70,7 +77,7 @@ const bootScript = `(function(){try{var d=document.documentElement;d.classList.a
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${italiana.variable} ${manrope.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${italiana.variable} ${greatVibes.variable} ${manrope.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
