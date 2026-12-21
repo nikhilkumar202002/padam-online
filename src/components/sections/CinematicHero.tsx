@@ -1,5 +1,6 @@
 "use client";
 
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
@@ -69,7 +70,7 @@ export function CinematicHero() {
             sizes="100vw"
             className="object-cover"
           />
-          <HeroMotion src="/art/hero/hero-artwork.webp" />
+          <HeroMotion src={asset("/art/hero/hero-artwork.webp")} />
         </div>
       </div>
       <div

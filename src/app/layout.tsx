@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import type { Metadata, Viewport } from "next";
 import { Italiana, Manrope } from "next/font/google";
 import "./globals.css";
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
     description,
     images: ["/og.jpg"],
   },
-  icons: { icon: "/icon.svg" },
+  icons: { icon: asset("/icon.svg") },
 };
 
 export const viewport: Viewport = {

@@ -47,3 +47,17 @@ Static sections are Server Components. Motion lives in small client islands. Eve
 - Mobile and tablet below 1024px: no pins, natural scrolling, lighter parallax, and tap-to-expand practices.
 - `prefers-reduced-motion`: no Lenis, no preloader, no pins or scrubbing; all content is visible.
 - No JS: all content is visible (reveal start states only apply under `html.js`).
+
+## Deploying the static export
+
+`pnpm build` writes a static site to `out/`. Upload **everything inside `out/`**, including the `_next` folder (some FTP clients hide folders that start with `_`).
+
+- **At the root of a domain** (e.g. `https://padam.example/`): just build and upload.
+- **In a subfolder** (e.g. `https://example.com/padam/`): build with the folder name, then upload `out/` into that folder:
+
+  ```bash
+  NEXT_PUBLIC_BASE_PATH=/padam pnpm build
+  ```
+
+  Also set `NEXT_PUBLIC_SITE_URL` to the full address including the folder.
+- Opening `out/index.html` straight from your disk (`file://`) won't load the styles. Preview with `npx serve out` instead.
